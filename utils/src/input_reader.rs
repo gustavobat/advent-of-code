@@ -6,7 +6,7 @@ use std::path::PathBuf;
 macro_rules! load_test_input {
     () => {
         $crate::input_reader::load_file_content(env!("CARGO_MANIFEST_DIR"), std::file!(), None)
-            .unwrap();
+            .unwrap()
     };
     ($part:expr) => {
         $crate::input_reader::load_file_content(
@@ -14,7 +14,7 @@ macro_rules! load_test_input {
             std::file!(),
             Some($part),
         )
-        .unwrap();
+        .unwrap()
     };
 }
 
