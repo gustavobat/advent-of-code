@@ -7,6 +7,7 @@
 #   just get-input --year 2025 --day 1
 #   just get-input --year 2025
 #   just run-debug --year 2025
+#   just bootstrap --year 2026
 #   just lint
 
 # Run solvers in release mode (forwards optinal filters).
@@ -24,6 +25,10 @@ list *args:
 # Download puzzle inputs (requires AOC_SESSION in .env)
 get-input *args:
     cargo run --release --bin cli -- get-input {{ args }}
+
+# Bootstrap a new year crate with a placeholder for day 1.
+bootstrap *args:
+    cargo run --release --bin cli -- bootstrap {{ args }}
 
 # Lint: run clippy for all targets, then format with nightly rustfmt.
 lint:

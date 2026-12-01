@@ -1,3 +1,4 @@
+mod bootstrap;
 mod parser;
 
 use crate::parser::Cli;
@@ -6,6 +7,7 @@ use crate::parser::Day;
 use crate::parser::Year;
 use aoc24 as _;
 use aoc25 as _;
+use aoc26 as _;
 use clap::Parser;
 use colored::Colorize;
 use human_repr::HumanDuration;
@@ -204,6 +206,7 @@ fn main() -> anyhow::Result<()> {
             println!("Downloaded: {downloaded}, skipped (already present): {skipped}");
             Ok(())
         }
+        Commands::Bootstrap { year } => bootstrap::bootstrap_year(year),
         Commands::List { year, day } => {
             let solvers = collect_solvers(year, day);
             if solvers.is_empty() {

@@ -40,6 +40,9 @@ just get-input -y 2024
 # Re-download even if the input file already exists
 just get-input -y 2024 --force
 
+# Bootstrap a new year (creates aocNN with a day 1 placeholder and wires it into the workspace)
+just bootstrap -y 2026
+
 # Run linting
 just lint
 ```
@@ -64,6 +67,9 @@ cargo run --release --bin cli -- get-input --year 2024 --day 1
 
 # Download all missing inputs for a year
 cargo run --release --bin cli -- get-input --year 2024
+
+# Bootstrap a new year
+cargo run --release --bin cli -- bootstrap --year 2026
 ```
 
 ### Environment Setup

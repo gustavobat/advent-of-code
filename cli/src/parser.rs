@@ -34,6 +34,13 @@ pub enum Commands {
         day: Option<Day>,
     },
 
+    /// Bootstrap a new year crate (aocNN) with a placeholder for day 1
+    Bootstrap {
+        /// Year to bootstrap (e.g., 2026)
+        #[arg(short, long)]
+        year: u16,
+    },
+
     /// Download puzzle inputs from adventofcode.com (both year and day are optional)
     GetInput {
         /// Year of the puzzle (e.g., 2023). If omitted, download for all years.
@@ -66,7 +73,7 @@ impl FromStr for Year {
         let val: u16 = s
             .parse()
             .map_err(|_| anyhow!("'{}' is not a valid u16 value", s))?;
-        if (2015..=2025).contains(&val) {
+        if (2015..=2026).contains(&val) {
             return Ok(Year(val));
         }
         anyhow::bail!("Year out of range: {val}")
