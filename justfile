@@ -4,6 +4,8 @@
 #   just run --year 2025
 #   just run --year 2025 --day 5
 #   just list --year 2025
+#   just get-input --year 2025 --day 1
+#   just get-input --year 2025
 #   just run-debug --year 2025
 #   just lint
 
@@ -18,6 +20,10 @@ run-debug *args:
 # List solvers available (forwards optional filters).
 list *args:
     cargo run --release --bin cli -- list {{ args }}
+
+# Download puzzle inputs (requires AOC_SESSION in .env)
+get-input *args:
+    cargo run --release --bin cli -- get-input {{ args }}
 
 # Lint: run clippy for all targets, then format with nightly rustfmt.
 lint:

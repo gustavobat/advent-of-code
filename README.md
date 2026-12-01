@@ -31,6 +31,15 @@ just list
 # List solutions from a specific year
 just list -y 2025
 
+# Download puzzle input for a specific day (requires AOC_SESSION in .env)
+just get-input -y 2024 -d 1
+
+# Download all missing inputs for a year (days with a solver)
+just get-input -y 2024
+
+# Re-download even if the input file already exists
+just get-input -y 2024 --force
+
 # Run linting
 just lint
 ```
@@ -52,6 +61,9 @@ cargo run --release --bin cli -- list
 
 # Download puzzle input (requires AOC_SESSION in .env)
 cargo run --release --bin cli -- get-input --year 2024 --day 1
+
+# Download all missing inputs for a year
+cargo run --release --bin cli -- get-input --year 2024
 ```
 
 ### Environment Setup

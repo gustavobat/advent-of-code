@@ -34,15 +34,19 @@ pub enum Commands {
         day: Option<Day>,
     },
 
-    /// Download puzzle input from adventofcode.com
+    /// Download puzzle inputs from adventofcode.com (both year and day are optional)
     GetInput {
-        /// Year of the puzzle (e.g., 2023)
+        /// Year of the puzzle (e.g., 2023). If omitted, download for all years.
         #[arg(short, long, value_parser = Year::from_str)]
-        year: Year,
+        year: Option<Year>,
 
-        /// Day of the puzzle (1-25)
+        /// Day of the puzzle (1-25). If omitted, download all days with a solver for the given year(s).
         #[arg(short, long, value_parser = Day::from_str)]
-        day: Day,
+        day: Option<Day>,
+
+        /// Re-download inputs even if the file already exists.
+        #[arg(short, long)]
+        force: bool,
     },
 }
 

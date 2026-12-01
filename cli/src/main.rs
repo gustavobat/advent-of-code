@@ -141,10 +141,7 @@ fn main() -> anyhow::Result<()> {
 
             Ok(())
         }
-        Commands::GetInput { year, day } => {
-            let year = year.value();
-            let day = day.value();
-
+        Commands::GetInput { year, day, force } => {
             dotenvy::dotenv().ok();
             let session_token = std::env::var("AOC_SESSION").ok();
             let Some(session_token) = &session_token else {
@@ -152,28 +149,59 @@ fn main() -> anyhow::Result<()> {
             };
             println!("Found `AOC_SESSION` token!");
 
-            println!("Downloading input for year {year}, day {day}...");
-            let url = format!("https://adventofcode.com/{}/day/{}/input", year, day);
-            let client = reqwest::blocking::Client::new();
-            let response = client
-                .get(&url)
-                .header("cookie", format!("session={}", session_token))
-                .send()?;
-            if response.status() != reqwest::StatusCode::OK {
-                anyhow::bail!(
-                    "Failed to download input. Make sure your token is correct and up-to-date."
-                );
+            // A fully specified year/day is always downloadable, even without a solver yet.
+            let targets: Vec<(u16, u8)> = match (year, day) {
+                (Some(y), Some(d)) => vec![(y.value(), d.value())],
+                _ => collect_solvers(year, day)
+                    .iter()
+                    .map(|s| (s.year, s.day))
+                    .collect(),
+            };
+
+            if targets.is_empty() {
+                anyhow::bail!("No matching solvers found for filters.");
             }
-            let content = response.text()?;
 
-            let package_path = format!("aoc{}", year % 2000);
-            let input_dir = format!("./{package_path}/resources/input",);
-            let input_file = format!("{input_dir}/{day:02}.txt");
-            println!("Writing input to {input_file}");
+            let client = reqwest::blocking::Client::new();
+            let mut downloaded = 0usize;
+            let mut skipped = 0usize;
 
-            std::fs::create_dir_all(&input_dir)?;
-            std::fs::write(&input_file, content)?;
+            for (year, day) in targets {
+                let package_path = format!("aoc{}", year % 2000);
+                let input_dir = format!("./{package_path}/resources/input");
+                let input_file = format!("{input_dir}/{day:02}.txt");
 
+                if !force && std::path::Path::new(&input_file).exists() {
+                    println!("Skipping year {year}, day {day}: {input_file} already exists.");
+                    skipped += 1;
+                    continue;
+                }
+
+                // Be gentle with the AoC servers between consecutive requests.
+                if downloaded > 0 {
+                    std::thread::sleep(std::time::Duration::from_secs(1));
+                }
+
+                println!("Downloading input for year {year}, day {day}...");
+                let url = format!("https://adventofcode.com/{}/day/{}/input", year, day);
+                let response = client
+                    .get(&url)
+                    .header("cookie", format!("session={}", session_token))
+                    .send()?;
+                if response.status() != reqwest::StatusCode::OK {
+                    anyhow::bail!(
+                        "Failed to download input for year {year}, day {day}. Make sure your token is correct and up-to-date."
+                    );
+                }
+                let content = response.text()?;
+
+                println!("Writing input to {input_file}");
+                std::fs::create_dir_all(&input_dir)?;
+                std::fs::write(&input_file, content)?;
+                downloaded += 1;
+            }
+
+            println!("Downloaded: {downloaded}, skipped (already present): {skipped}");
             Ok(())
         }
         Commands::List { year, day } => {
