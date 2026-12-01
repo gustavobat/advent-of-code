@@ -107,12 +107,23 @@ into [adventofcode.com](https://adventofcode.com/).
 
 **Total: 24/24 ⭐**
 
+### Advent of Code 2026
+
+| Day       | 1  | 2  | 3  | 4  | 5  |
+|-----------|----|----|----|----|----|
+| **1-5**   | ⭐⭐ |    |    |    |    |
+| **6-10**  |    |    |    |    |    |
+| **11-12** |    |    |    |    |    |
+
+**Total: 2/24 ⭐**
+
 ## Project Structure
 
 ```
 .
 ├── aoc24/          # Advent of Code 2024 solutions
 ├── aoc25/          # Advent of Code 2025 solutions
+├── aoc26/          # Advent of Code 2026 solutions
 ├── cli/            # CLI tool for running solutions
 ├── utils/          # Shared functions and helper classes
 └── justfile        # Command shortcuts

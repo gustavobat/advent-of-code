@@ -1,0 +1,16 @@
+[package]
+name = "aoc26"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "aoc26"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+inventory = { workspace = true }
+itertools = { workspace = true }
+utils = { workspace = true }

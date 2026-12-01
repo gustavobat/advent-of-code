@@ -98,6 +98,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc26"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "inventory",
+ "itertools",
+ "utils",
+]
+
+[[package]]
 name = "atomic-waker"
 version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -196,6 +206,7 @@ dependencies = [
  "anyhow",
  "aoc24",
  "aoc25",
+ "aoc26",
  "clap",
  "colored",
  "dotenvy",
