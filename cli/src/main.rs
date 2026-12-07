@@ -1,5 +1,6 @@
 mod bootstrap;
 mod parser;
+mod submit;
 
 use crate::parser::Cli;
 use crate::parser::Commands;
@@ -37,6 +38,15 @@ fn expected_input_path_for_solver(solver: &Solver) -> PathBuf {
         "./{package_path}/resources/input/{:02}.txt",
         solver.day
     ))
+}
+
+fn load_session_token() -> anyhow::Result<String> {
+    dotenvy::dotenv().ok();
+    let Ok(session_token) = std::env::var("AOC_SESSION") else {
+        anyhow::bail!("Could not find AOC_SESSION in `.env`.");
+    };
+    println!("Found `AOC_SESSION` token!");
+    Ok(session_token)
 }
 
 fn solver_display_id(solver: &Solver) -> String {
@@ -144,12 +154,7 @@ fn main() -> anyhow::Result<()> {
             Ok(())
         }
         Commands::GetInput { year, day, force } => {
-            dotenvy::dotenv().ok();
-            let session_token = std::env::var("AOC_SESSION").ok();
-            let Some(session_token) = &session_token else {
-                anyhow::bail!("Could not find AOC_SESSION in `.env`.");
-            };
-            println!("Found `AOC_SESSION` token!");
+            let session_token = load_session_token()?;
 
             // A fully specified year/day is always downloadable, even without a solver yet.
             let targets: Vec<(u16, u8)> = match (year, day) {
@@ -205,6 +210,15 @@ fn main() -> anyhow::Result<()> {
 
             println!("Downloaded: {downloaded}, skipped (already present): {skipped}");
             Ok(())
+        }
+        Commands::Submit {
+            year,
+            day,
+            part,
+            answer,
+        } => {
+            let session_token = load_session_token()?;
+            submit::submit_answer(year, day, part, answer, &session_token)
         }
         Commands::Bootstrap { year } => bootstrap::bootstrap_year(year),
         Commands::List { year, day } => {

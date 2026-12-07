@@ -40,6 +40,12 @@ just get-input -y 2024
 # Re-download even if the input file already exists
 just get-input -y 2024 --force
 
+# Submit the solver's answer for a part (asks for confirmation before sending)
+just submit -y 2026 -d 4 -p 1
+
+# Submit a specific answer
+just submit -y 2026 -d 4 -p 2 -a 1579
+
 # Bootstrap a new year (creates aocNN with a day 1 placeholder and wires it into the workspace)
 just bootstrap -y 2026
 
@@ -68,13 +74,16 @@ cargo run --release --bin cli -- get-input --year 2024 --day 1
 # Download all missing inputs for a year
 cargo run --release --bin cli -- get-input --year 2024
 
+# Submit an answer
+cargo run --release --bin cli -- submit --year 2026 --day 4 --part 1
+
 # Bootstrap a new year
 cargo run --release --bin cli -- bootstrap --year 2026
 ```
 
 ### Environment Setup
 
-To download puzzle inputs, create a `.env` file in the root directory:
+To download puzzle inputs and submit answers, create a `.env` file in the root directory:
 
 ```
 AOC_SESSION=your_session_cookie_here

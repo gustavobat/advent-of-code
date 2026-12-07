@@ -6,6 +6,7 @@
 #   just list --year 2025
 #   just get-input --year 2025 --day 1
 #   just get-input --year 2025
+#   just submit --year 2026 --day 4 --part 1
 #   just run-debug --year 2025
 #   just bootstrap --year 2026
 #   just lint
@@ -25,6 +26,10 @@ list *args:
 # Download puzzle inputs (requires AOC_SESSION in .env)
 get-input *args:
     cargo run --release --bin cli -- get-input {{ args }}
+
+# Submit an answer (runs the solver when --answer is omitted; asks before sending).
+submit *args:
+    cargo run --release --bin cli -- submit {{ args }}
 
 # Bootstrap a new year crate with a placeholder for day 1.
 bootstrap *args:

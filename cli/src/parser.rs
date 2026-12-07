@@ -55,6 +55,25 @@ pub enum Commands {
         #[arg(short, long)]
         force: bool,
     },
+
+    /// Submit an answer to adventofcode.com
+    Submit {
+        /// Year of the puzzle (e.g., 2023)
+        #[arg(short, long, value_parser = Year::from_str)]
+        year: Year,
+
+        /// Day of the puzzle (1-25)
+        #[arg(short, long, value_parser = Day::from_str)]
+        day: Day,
+
+        /// Part of the puzzle (1 or 2)
+        #[arg(short, long, value_parser = clap::value_parser!(u8).range(1..=2))]
+        part: u8,
+
+        /// Answer to submit. If omitted, run the day's solver and submit its output.
+        #[arg(short, long)]
+        answer: Option<String>,
+    },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
