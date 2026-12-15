@@ -97,7 +97,7 @@ impl Tile {
 
     fn candidates(links: [Link; 4]) -> impl Iterator<Item = Tile> {
         SHAPES.into_iter().filter(move |shape| {
-            Direction::cardinals()
+            Direction::CARDINALS
                 .into_iter()
                 .zip(links)
                 .all(|(direction, link)| match shape.connects(direction) {
@@ -129,13 +129,6 @@ fn solve_all(input: &str) -> anyhow::Result<Solution> {
 
 type Position = (usize, usize);
 
-const CARDINALS: [Direction; 4] = [
-    Direction::Up,
-    Direction::Down,
-    Direction::Left,
-    Direction::Right,
-];
-
 fn solve_part_one(board: &Grid<Tile>) -> anyhow::Result<usize> {
     let mut board = board.clone();
     let all: Vec<_> = board.iter_flat_indices().collect();
@@ -158,7 +151,7 @@ fn neighbor(board: &Grid<Tile>, position: Position, direction: Direction) -> Opt
 }
 
 fn links(board: &Grid<Tile>, position: Position) -> [Link; 4] {
-    Direction::cardinals()
+    Direction::CARDINALS
         .map(|direction| Tile::link_from(neighbor(board, position, direction), direction))
 }
 
@@ -175,7 +168,7 @@ fn resolve(board: &mut Grid<Tile>, seeds: Vec<Position>) -> anyhow::Result<Vec<P
         if let Some(tile) = resolved {
             board.set(position, tile)?;
             changed.push(position);
-            queue.extend(board.get_neighbors(position, &CARDINALS));
+            queue.extend(board.get_neighbors(position, &Direction::CARDINALS));
         }
     }
     Ok(changed)
@@ -227,13 +220,15 @@ fn search(
     for tile in Tile::candidates(links(&board, position)) {
         let mut next = board.clone();
         next.set(position, tile)?;
-        let seeds = next.get_neighbors(position, &CARDINALS).collect();
+        let seeds = next
+            .get_neighbors(position, &Direction::CARDINALS)
+            .collect();
         let mut changed = resolve(&mut next, seeds)?;
         changed.push(position);
         let around: Vec<_> = changed
             .iter()
             .flat_map(|&changed| {
-                std::iter::once(changed).chain(next.get_neighbors(changed, &CARDINALS))
+                std::iter::once(changed).chain(next.get_neighbors(changed, &Direction::CARDINALS))
             })
             .collect();
         if !is_consistent(&next, &around) || has_short_loop(&next, &changed, tiles) {
@@ -250,7 +245,7 @@ fn is_consistent(board: &Grid<Tile>, positions: &[Position]) -> bool {
     positions.iter().all(|&position| match board[position] {
         Tile::Obstruction => true,
         Tile::Damaged => Tile::candidates(links(board, position)).next().is_some(),
-        tile => Direction::cardinals()
+        tile => Direction::CARDINALS
             .into_iter()
             .filter(|&direction| tile.connects(direction))
             .all(|direction| {
@@ -272,7 +267,7 @@ fn has_short_loop(board: &Grid<Tile>, starts: &[Position], tiles: usize) -> bool
         let mut came_from = None;
         for length in 1.. {
             visited[position.0 * cols + position.1] = true;
-            let Some(direction) = Direction::cardinals().into_iter().find(|&direction| {
+            let Some(direction) = Direction::CARDINALS.into_iter().find(|&direction| {
                 board[position].connects(direction) && Some(direction) != came_from
             }) else {
                 break;

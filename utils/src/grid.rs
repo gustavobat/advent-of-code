@@ -106,14 +106,12 @@ impl Direction {
         ]
     }
 
-    pub fn cardinals() -> [Direction; 4] {
-        [
-            Direction::Up,
-            Direction::Down,
-            Direction::Left,
-            Direction::Right,
-        ]
-    }
+    pub const CARDINALS: [Direction; 4] = [
+        Direction::Up,
+        Direction::Down,
+        Direction::Left,
+        Direction::Right,
+    ];
 
     pub fn diagonals() -> [Direction; 4] {
         [

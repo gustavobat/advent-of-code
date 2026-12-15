@@ -50,7 +50,7 @@ fn traverse_region(grid: &Grid<char>, start: (usize, usize)) -> Region {
     queue.push_back(start);
 
     while let Some(pos) = queue.pop_front() {
-        let directions = Direction::cardinals();
+        let directions = Direction::CARDINALS;
         let neighbors = grid.get_neighbors(pos, &directions).filter(|n| {
             let neigh_plant = grid[*n];
             neigh_plant == cur_plant

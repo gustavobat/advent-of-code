@@ -20,7 +20,7 @@ fn breadth_first_search(grid: &Grid<u8>, start: (usize, usize)) -> TrailHead {
     while let Some(pos) = queue.pop_front() {
         let cur_height = grid[pos];
 
-        let directions = Direction::cardinals();
+        let directions = Direction::CARDINALS;
         let neighbors = grid.get_neighbors(pos, &directions).filter(|n| {
             let neighbor_height = grid[*n];
             neighbor_height == cur_height + 1
