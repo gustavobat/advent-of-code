@@ -1,5 +1,6 @@
 use anyhow::Context;
 use anyhow::anyhow;
+use rayon::prelude::*;
 use utils::grid::Direction;
 use utils::grid::Grid;
 use utils::solution::Solution;
@@ -122,18 +123,18 @@ impl Tile {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let board = parse_input(input)?;
-    let part_one = solve_part_one(&board)?.to_string();
+    let part_one = solve_part_one(&board).to_string();
     let part_two = solve_part_two(&board)?.to_string();
     Ok(Solution { part_one, part_two })
 }
 
 type Position = (usize, usize);
 
-fn solve_part_one(board: &Grid<Tile>) -> anyhow::Result<usize> {
+fn solve_part_one(board: &Grid<Tile>) -> usize {
     let mut board = board.clone();
     let all: Vec<_> = board.iter_flat_indices().collect();
-    resolve(&mut board, all)?;
-    Ok(print_time(&board))
+    resolve(&mut board, all);
+    print_time(&board)
 }
 
 fn print_time(board: &Grid<Tile>) -> usize {
@@ -155,7 +156,7 @@ fn links(board: &Grid<Tile>, position: Position) -> [Link; 4] {
         .map(|direction| Tile::link_from(neighbor(board, position, direction), direction))
 }
 
-fn resolve(board: &mut Grid<Tile>, seeds: Vec<Position>) -> anyhow::Result<Vec<Position>> {
+fn resolve(board: &mut Grid<Tile>, seeds: Vec<Position>) -> Vec<Position> {
     let mut queue = seeds;
     let mut changed = Vec::new();
     while let Some(position) = queue.pop() {
@@ -166,18 +167,18 @@ fn resolve(board: &mut Grid<Tile>, seeds: Vec<Position>) -> anyhow::Result<Vec<P
         let resolved = Tile::from_links(links.map(|link| link != Link::Blocked))
             .or_else(|| Tile::from_links(links.map(|link| link == Link::Connected)));
         if let Some(tile) = resolved {
-            board.set(position, tile)?;
+            board[position] = tile;
             changed.push(position);
             queue.extend(board.get_neighbors(position, &Direction::CARDINALS));
         }
     }
-    Ok(changed)
+    changed
 }
 
 fn solve_part_two(board: &Grid<Tile>) -> anyhow::Result<usize> {
     let mut board = board.clone();
     let all: Vec<_> = board.iter_flat_indices().collect();
-    resolve(&mut board, all.clone())?;
+    resolve(&mut board, all.clone());
     let tiles = all
         .iter()
         .filter(|&&position| board[position] != Tile::Obstruction)
@@ -190,15 +191,11 @@ fn solve_part_two(board: &Grid<Tile>) -> anyhow::Result<usize> {
         .into_iter()
         .filter(|&position| board[position] == Tile::Damaged)
         .collect();
-    let board = search(board, &damaged, tiles)?.context("no single loop fits the board")?;
+    let board = search(board, &damaged, tiles).context("no single loop fits the board")?;
     Ok(print_time(&board))
 }
 
-fn search(
-    board: Grid<Tile>,
-    damaged: &[Position],
-    tiles: usize,
-) -> anyhow::Result<Option<Grid<Tile>>> {
+fn search(board: Grid<Tile>, damaged: &[Position], tiles: usize) -> Option<Grid<Tile>> {
     let damaged: Vec<_> = damaged
         .iter()
         .copied()
@@ -215,30 +212,38 @@ fn search(
         }
     }
     let Some((position, _)) = guess else {
-        return Ok(Some(board));
+        return Some(board);
     };
-    for tile in Tile::candidates(links(&board, position)) {
-        let mut next = board.clone();
-        next.set(position, tile)?;
-        let seeds = next
-            .get_neighbors(position, &Direction::CARDINALS)
-            .collect();
-        let mut changed = resolve(&mut next, seeds)?;
-        changed.push(position);
-        let around: Vec<_> = changed
-            .iter()
-            .flat_map(|&changed| {
-                std::iter::once(changed).chain(next.get_neighbors(changed, &Direction::CARDINALS))
-            })
-            .collect();
-        if !is_consistent(&next, &around) || has_short_loop(&next, &changed, tiles) {
-            continue;
-        }
-        if let Some(solved) = search(next, &damaged, tiles)? {
-            return Ok(Some(solved));
-        }
+    let candidates: Vec<_> = Tile::candidates(links(&board, position)).collect();
+    candidates
+        .into_par_iter()
+        .find_map_any(|tile| try_candidate(&board, position, tile, &damaged, tiles))
+}
+
+fn try_candidate(
+    board: &Grid<Tile>,
+    position: Position,
+    tile: Tile,
+    damaged: &[Position],
+    tiles: usize,
+) -> Option<Grid<Tile>> {
+    let mut next = board.clone();
+    next[position] = tile;
+    let seeds = next
+        .get_neighbors(position, &Direction::CARDINALS)
+        .collect();
+    let mut changed = resolve(&mut next, seeds);
+    changed.push(position);
+    let around: Vec<_> = changed
+        .iter()
+        .flat_map(|&changed| {
+            std::iter::once(changed).chain(next.get_neighbors(changed, &Direction::CARDINALS))
+        })
+        .collect();
+    if !is_consistent(&next, &around) || has_short_loop(&next, &changed, tiles) {
+        return None;
     }
-    Ok(None)
+    search(next, damaged, tiles)
 }
 
 fn is_consistent(board: &Grid<Tile>, positions: &[Position]) -> bool {
@@ -310,7 +315,7 @@ mod tests {
     fn part_one() {
         let input = load_test_input!();
         let board = parse_input(&input).unwrap();
-        let solution = solve_part_one(&board).unwrap();
+        let solution = solve_part_one(&board);
         assert_eq!(solution, 1853455);
     }
 

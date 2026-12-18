@@ -1,5 +1,6 @@
 use anyhow::anyhow;
 use itertools::Itertools;
+use rayon::prelude::*;
 use utils::grid::Grid;
 use utils::grid::GridVector;
 use utils::solution::Solution;
@@ -43,17 +44,21 @@ fn solve_part_two(grid: &Grid<bool>) -> usize {
         .collect::<Vec<_>>();
 
     corner
-        .iter()
-        .cartesian_product(&corner)
-        .filter(|&(&a, &b)| {
-            let side = b - a;
-            let normal = GridVector(-side.y(), side.x());
-            side.x() > 0
-                && side.y() >= 0
-                && is_corner(grid, b + normal)
-                && is_corner(grid, a + normal)
+        .par_iter()
+        .map(|&a| {
+            corner
+                .iter()
+                .filter(|&&b| {
+                    let side = b - a;
+                    let normal = GridVector(-side.y(), side.x());
+                    side.x() > 0
+                        && side.y() >= 0
+                        && is_corner(grid, b + normal)
+                        && is_corner(grid, a + normal)
+                })
+                .count()
         })
-        .count()
+        .sum()
 }
 
 fn is_corner(grid: &Grid<bool>, pos: GridVector) -> bool {
