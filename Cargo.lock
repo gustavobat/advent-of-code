@@ -102,8 +102,10 @@ name = "aoc26"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "hashbrown",
  "inventory",
  "itertools",
+ "rayon",
  "utils",
 ]
 
