@@ -139,9 +139,7 @@ struct Room {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let rooms = parse_input(input)?;
-    let part_one = solve_part_one(&rooms);
-    let part_two = solve_part_two(&rooms);
-    Ok(Solution::new(part_one, part_two))
+    Ok(Solution::part_one_only(solve_part_one(&rooms)))
 }
 
 fn solve_part_one(rooms: &HashMap<char, Room>) -> usize {
@@ -174,10 +172,6 @@ fn solve_part_one(rooms: &HashMap<char, Room>) -> usize {
         .map(|(_, &distance)| distance)
         .min()
         .unwrap_or_default()
-}
-
-fn solve_part_two(_rooms: &HashMap<char, Room>) -> usize {
-    0
 }
 
 fn boundary_distances(layout: &Grid<Tile>) -> Table {

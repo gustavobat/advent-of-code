@@ -116,7 +116,9 @@ fn main() -> anyhow::Result<()> {
                         );
                         println!();
                         println!("{}\n{}", "Part one:".green().bold(), solution.part_one);
-                        println!("{}\n{}", "Part two:".green().bold(), solution.part_two);
+                        if let Some(part_two) = &solution.part_two {
+                            println!("{}\n{}", "Part two:".green().bold(), part_two);
+                        }
                         succeeded += 1;
                     }
                     Err(err) => {

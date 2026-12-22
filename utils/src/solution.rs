@@ -4,14 +4,29 @@ pub use inventory;
 
 pub struct Solution {
     pub part_one: String,
-    pub part_two: String,
+    pub part_two: Option<String>,
 }
 
 impl Solution {
     pub fn new(part_one: impl Display, part_two: impl Display) -> Self {
         Solution {
             part_one: part_one.to_string(),
-            part_two: part_two.to_string(),
+            part_two: Some(part_two.to_string()),
+        }
+    }
+
+    pub fn part_one_only(part_one: impl Display) -> Self {
+        Solution {
+            part_one: part_one.to_string(),
+            part_two: None,
+        }
+    }
+
+    pub fn part(&self, part: u8) -> Option<&str> {
+        match part {
+            1 => Some(&self.part_one),
+            2 => self.part_two.as_deref(),
+            _ => None,
         }
     }
 }
@@ -78,6 +93,7 @@ macro_rules! register_solver {
 
 #[cfg(test)]
 mod tests {
+    use super::Solution;
     use super::day_from_file_path;
     use super::year_from_crate_name;
 
@@ -91,5 +107,16 @@ mod tests {
     fn day_from_path() {
         assert_eq!(day_from_file_path("aoc26/src/day07.rs"), 7);
         assert_eq!(day_from_file_path("src/day12.rs"), 12);
+    }
+
+    #[test]
+    fn solution_parts() {
+        let both = Solution::new(1, "two");
+        assert_eq!(both.part(1), Some("1"));
+        assert_eq!(both.part(2), Some("two"));
+
+        let single = Solution::part_one_only(42);
+        assert_eq!(single.part(1), Some("42"));
+        assert_eq!(single.part(2), None);
     }
 }

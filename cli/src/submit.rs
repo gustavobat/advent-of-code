@@ -69,9 +69,12 @@ fn solve(year: Year, day: Day, part: u8) -> anyhow::Result<String> {
         .with_context(|| format!("Could not read {}", input_path.display()))?;
 
     let solution = (solver.solver)(&input)?;
-    Ok(match part {
-        1 => solution.part_one,
-        _ => solution.part_two,
+    solution.part(part).map(str::to_owned).ok_or_else(|| {
+        anyhow!(
+            "Year {}, day {} has no part {part}.",
+            year.value(),
+            day.value()
+        )
     })
 }
 

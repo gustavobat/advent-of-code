@@ -120,15 +120,9 @@ fn solve_part_one(shapes: &[Shape], regions: &[Region]) -> usize {
     })
 }
 
-fn solve_part_two(shapes: &[Shape], regions: &[Region]) -> usize {
-    shapes.len() + regions.len()
-}
-
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let (shapes, regions) = parse_input(input)?;
-    let part_one = solve_part_one(&shapes, &regions);
-    let part_two = solve_part_two(&shapes, &regions);
-    Ok(Solution::new(part_one, part_two))
+    Ok(Solution::part_one_only(solve_part_one(&shapes, &regions)))
 }
 
 #[cfg(test)]
