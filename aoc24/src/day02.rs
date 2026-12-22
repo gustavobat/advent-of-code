@@ -1,10 +1,8 @@
 use itertools::Itertools;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2024, 2, solve_all)
-}
+register_solver!(solve_all);
 
 fn check_report_safety(report: &[i32], bad_level_tol: usize) -> bool {
     let is_safe = |values: &[i32]| {
@@ -44,9 +42,9 @@ fn parse_input(input: &str) -> anyhow::Result<Vec<Vec<i32>>> {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let reports = parse_input(input)?;
-    let part_one = count_safe_reports(&reports, 0).to_string();
-    let part_two = count_safe_reports(&reports, 1).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = count_safe_reports(&reports, 0);
+    let part_two = count_safe_reports(&reports, 1);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

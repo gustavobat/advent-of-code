@@ -1,11 +1,9 @@
 use anyhow::anyhow;
 use std::collections::BTreeSet;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2025, 5, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct FreshRanges {
@@ -122,9 +120,9 @@ fn parse_input(input: &str) -> anyhow::Result<(Vec<FreshRanges>, Vec<u64>)> {
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let (ranges, ingredients) = parse_input(input).unwrap();
 
-    let part_one = solve_part_one(&ranges, &ingredients).to_string();
-    let part_two = solve_part_two(&ranges).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&ranges, &ingredients);
+    let part_two = solve_part_two(&ranges);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

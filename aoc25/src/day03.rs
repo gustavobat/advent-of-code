@@ -1,9 +1,7 @@
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2025, 3, solve_all)
-}
+register_solver!(solve_all);
 
 fn digits_to_u64(v: Vec<u32>) -> u64 {
     v.into_iter().fold(0, |acc, x| acc * 10 + x as u64)
@@ -55,9 +53,9 @@ fn parse_input(input: &str) -> anyhow::Result<Vec<Vec<u32>>> {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let batteries = parse_input(input)?;
-    let part_one = solve_part_one(&batteries).to_string();
-    let part_two = solve_part_two(&batteries).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&batteries);
+    let part_two = solve_part_two(&batteries);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

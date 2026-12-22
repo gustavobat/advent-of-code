@@ -1,18 +1,16 @@
 use itertools::Itertools;
 use std::str::FromStr;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 1, solve_all)
-}
+register_solver!(solve_all);
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let numbers = parse_input(input)?;
     let counts = sorted_counts(&numbers);
-    let part_one = solve_part_one(&counts).to_string();
-    let part_two = solve_part_two(&counts).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&counts);
+    let part_two = solve_part_two(&counts);
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn sorted_counts(numbers: &[u32]) -> Vec<(u32, usize)> {

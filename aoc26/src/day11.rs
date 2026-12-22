@@ -2,12 +2,10 @@ use anyhow::Context;
 use anyhow::anyhow;
 use std::ops::RangeInclusive;
 use std::str::FromStr;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 11, solve_all)
-}
+register_solver!(solve_all);
 
 const PI_ITEM_NUMBER: i64 = 2026;
 
@@ -133,9 +131,9 @@ impl Instruction {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let program = parse_input(input)?;
-    let part_one = solve_part_one(&program).to_string();
-    let part_two = solve_part_two(&program).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&program);
+    let part_two = solve_part_two(&program);
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(program: &[Instruction]) -> i64 {

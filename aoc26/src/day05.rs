@@ -1,12 +1,10 @@
 use anyhow::Context;
 use anyhow::anyhow;
 use std::str::FromStr;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 5, solve_all)
-}
+register_solver!(solve_all);
 
 const MAX_DISPLAY: usize = 9999;
 
@@ -96,9 +94,9 @@ impl FromStr for Button {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let parsed = parse_input(input)?;
-    let part_one = solve_part_one(&parsed).to_string();
-    let part_two = solve_part_two(&parsed).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&parsed);
+    let part_two = solve_part_two(&parsed);
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(buttons: &[Button]) -> usize {

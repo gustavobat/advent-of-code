@@ -1,11 +1,9 @@
 use anyhow::Context;
 use std::collections::VecDeque;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 6, solve_all)
-}
+register_solver!(solve_all);
 
 type Point = (isize, isize);
 
@@ -49,10 +47,10 @@ impl CornerDistances {
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let manual = parse_input(input)?;
     let corners = CornerDistances::new(&manual)?;
-    let part_one = solve_part_one(&corners)?.to_string();
+    let part_one = solve_part_one(&corners)?;
     let (x, y) = solve_part_two(&corners, &ANCHORS, TARGET)?;
     let part_two = format!("{x},{y}");
-    Ok(Solution { part_one, part_two })
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(corners: &CornerDistances) -> anyhow::Result<usize> {

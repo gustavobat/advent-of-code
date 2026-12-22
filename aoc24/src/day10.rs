@@ -3,12 +3,10 @@ use hashbrown::HashSet;
 use std::collections::VecDeque;
 use utils::grid::Direction;
 use utils::grid::Grid;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2024, 10, solve_all)
-}
+register_solver!(solve_all);
 
 type TrailHead = HashMap<(usize, usize), Vec<(usize, usize)>>;
 
@@ -70,10 +68,9 @@ fn parse_input(input: &str) -> anyhow::Result<Grid<u8>> {
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let input = parse_input(input)?;
     let trailheads = find_trailheads(&input);
-    let part_one = solve_part_one(&trailheads).to_string();
-    let part_two = solve_part_two(&trailheads).to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&trailheads);
+    let part_two = solve_part_two(&trailheads);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

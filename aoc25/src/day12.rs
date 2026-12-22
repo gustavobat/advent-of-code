@@ -1,10 +1,8 @@
 use anyhow::anyhow;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2025, 12, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Debug, Clone, PartialEq)]
 struct Shape {
@@ -128,10 +126,9 @@ fn solve_part_two(shapes: &[Shape], regions: &[Region]) -> usize {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let (shapes, regions) = parse_input(input)?;
-    let part_one = solve_part_one(&shapes, &regions).to_string();
-    let part_two = solve_part_two(&shapes, &regions).to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&shapes, &regions);
+    let part_two = solve_part_two(&shapes, &regions);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

@@ -1,5 +1,5 @@
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
 use anyhow::Result;
 use anyhow::anyhow;
@@ -7,9 +7,7 @@ use hashbrown::HashSet;
 use std::cmp::Ordering;
 use std::str::FromStr;
 
-inventory::submit! {
-    Solver::new(2024, 14, solve_all)
-}
+register_solver!(solve_all);
 
 type Position = (i64, i64);
 type Velocity = (i64, i64);
@@ -132,12 +130,10 @@ fn parse_input(input: &str) -> Result<Vec<Robot>> {
 fn solve_all(input: &str) -> Result<Solution> {
     let robots = parse_input(input)?;
     let grid_size = (101, 103);
-    let part_one = solve_part_one(&robots, grid_size).to_string();
-
+    let part_one = solve_part_one(&robots, grid_size);
     let (min_i, figure) = solve_part_two(&robots, grid_size);
-    let part_two = format!("{}\n{}", min_i, figure);
-
-    Ok(Solution { part_one, part_two })
+    let part_two = format!("{min_i}\n{figure}");
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

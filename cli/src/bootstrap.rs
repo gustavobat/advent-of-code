@@ -15,7 +15,6 @@ path = "src/lib.rs"
 [dependencies]
 anyhow = { workspace = true }
 hashbrown = { workspace = true }
-inventory = { workspace = true }
 itertools = { workspace = true }
 rayon = { workspace = true }
 utils = { workspace = true }
@@ -23,18 +22,16 @@ utils = { workspace = true }
 
 const LIB_RS_TEMPLATE: &str = "mod day01;\n";
 
-const DAY01_TEMPLATE: &str = r#"use utils::solution::Solution;
-use utils::solution::Solver;
+const DAY01_TEMPLATE: &str = r#"use utils::register_solver;
+use utils::solution::Solution;
 
-inventory::submit! {
-    Solver::new({{YEAR}}, 1, solve_all)
-}
+register_solver!(solve_all);
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let parsed = parse_input(input)?;
-    let part_one = solve_part_one(&parsed).to_string();
-    let part_two = solve_part_two(&parsed).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&parsed);
+    let part_two = solve_part_two(&parsed);
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(_lines: &[String]) -> usize {
@@ -133,10 +130,7 @@ pub fn bootstrap_year(year: u16) -> anyhow::Result<()> {
         anyhow::bail!("`{}` already exists.", crate_dir.display());
     }
 
-    let render = |t: &str| {
-        t.replace("{{CRATE}}", &crate_name)
-            .replace("{{YEAR}}", &year.to_string())
-    };
+    let render = |t: &str| t.replace("{{CRATE}}", &crate_name);
 
     println!("Creating crate `{crate_name}`...");
     fs::create_dir_all(crate_dir.join("src"))?;

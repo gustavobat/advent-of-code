@@ -1,12 +1,10 @@
 use anyhow::Result;
 use anyhow::anyhow;
 use std::str::FromStr;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2024, 13, solve_all)
-}
+register_solver!(solve_all);
 
 type Point = (i64, i64);
 
@@ -80,10 +78,9 @@ fn parse_input(input: &str) -> Result<Vec<Game>> {
 
 fn solve_all(input: &str) -> Result<Solution> {
     let mut games = parse_input(input)?;
-    let part_one = solve_part_one(&games).to_string();
-    let part_two = solve_part_two(&mut games).to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&games);
+    let part_two = solve_part_two(&mut games);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

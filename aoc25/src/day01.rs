@@ -1,10 +1,8 @@
 use anyhow::anyhow;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2025, 1, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Copy, Clone, Debug)]
 enum Rotation {
@@ -14,9 +12,9 @@ enum Rotation {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let list = parse_input(input)?;
-    let part_one = solve_part_one(&list).to_string();
-    let part_two = solve_part_two(&list).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&list);
+    let part_two = solve_part_two(&list);
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(rotation: &[Rotation]) -> usize {

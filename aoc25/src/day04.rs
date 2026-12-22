@@ -1,11 +1,9 @@
 use utils::grid::Direction;
 use utils::grid::Grid;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2025, 4, solve_all)
-}
+register_solver!(solve_all);
 
 fn is_accessible_roll(grid: &Grid<char>, coord: (usize, usize)) -> bool {
     grid.get(coord) == Some(&'@')
@@ -49,10 +47,9 @@ fn parse_input(input: &str) -> anyhow::Result<Grid<char>> {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let mut input = parse_input(input)?;
-    let part_one = solve_part_one(&input).to_string();
-    let part_two = solve_part_two(&mut input).to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&input);
+    let part_two = solve_part_two(&mut input);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

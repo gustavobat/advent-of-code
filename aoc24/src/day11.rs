@@ -1,10 +1,8 @@
 use hashbrown::HashMap;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2024, 11, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Copy, Clone, Debug)]
 enum StoneUpdate {
@@ -68,10 +66,9 @@ fn parse_input(input: &str) -> anyhow::Result<HashMap<usize, usize>> {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let mut input = parse_input(input)?;
-    let part_one = blink_n(&mut input, 25).to_string();
-    let part_two = blink_n(&mut input, 50).to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = blink_n(&mut input, 25);
+    let part_two = blink_n(&mut input, 50);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

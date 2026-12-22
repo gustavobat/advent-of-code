@@ -4,12 +4,10 @@ use hashbrown::HashMap;
 use hashbrown::HashSet;
 use utils::grid::Direction;
 use utils::grid::Grid;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2024, 15, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Copy, Clone, Debug)]
 enum WarehouseTile {
@@ -228,10 +226,9 @@ fn solve_part_two(grid: &Grid<char>, directions: &[Direction]) -> Result<usize> 
 
 fn solve_all(input: &str) -> Result<Solution> {
     let (grid, directions) = parse_input(input)?;
-    let part_one = solve_part_one(&mut grid.clone(), &directions)?.to_string();
-    let part_two = solve_part_two(&grid, &directions)?.to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&mut grid.clone(), &directions)?;
+    let part_two = solve_part_two(&grid, &directions)?;
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

@@ -1,11 +1,9 @@
 use anyhow::anyhow;
 use rayon::prelude::*;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2025, 9, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Debug, Copy, Clone, Eq, PartialEq)]
 struct Rectangle {
@@ -97,10 +95,9 @@ fn parse_input(input: &str) -> anyhow::Result<Vec<(usize, usize)>> {
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let points = parse_input(input)?;
     let rectangles = calc_all_rectangles(&points);
-    let part_one = solve_part_one(&rectangles)?.to_string();
-    let part_two = solve_part_two(&points, &rectangles)?.to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&rectangles)?;
+    let part_two = solve_part_two(&points, &rectangles)?;
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

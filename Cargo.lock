@@ -79,7 +79,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "hashbrown",
- "inventory",
  "itertools",
  "regex",
  "utils",
@@ -91,7 +90,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "hashbrown",
- "inventory",
  "itertools",
  "rayon",
  "utils",
@@ -103,7 +101,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "hashbrown",
- "inventory",
  "itertools",
  "rayon",
  "utils",

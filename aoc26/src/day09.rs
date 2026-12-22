@@ -3,12 +3,10 @@ use anyhow::anyhow;
 use rayon::prelude::*;
 use utils::grid::Direction;
 use utils::grid::Grid;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 9, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 enum Tile {
@@ -123,9 +121,9 @@ impl Tile {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let board = parse_input(input)?;
-    let part_one = solve_part_one(&board).to_string();
-    let part_two = solve_part_two(&board)?.to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&board);
+    let part_two = solve_part_two(&board)?;
+    Ok(Solution::new(part_one, part_two))
 }
 
 type Position = (usize, usize);

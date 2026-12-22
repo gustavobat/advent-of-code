@@ -1,11 +1,9 @@
 use anyhow::Context;
 use std::collections::HashMap;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 7, solve_all)
-}
+register_solver!(solve_all);
 
 const TARGET: &str = "X";
 
@@ -31,7 +29,7 @@ fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let part_one = format!("{x},{y}");
     let (x, y) = solve_part_two(&parsed, TARGET)?;
     let part_two = format!("{x},{y}");
-    Ok(Solution { part_one, part_two })
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(instructions: &Instructions) -> anyhow::Result<(usize, usize)> {

@@ -1,11 +1,9 @@
 use std::ops::RangeInclusive;
 use utils::grid::Grid;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2025, 6, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Debug)]
 struct Block {
@@ -89,10 +87,9 @@ fn parse_input(input: &str) -> anyhow::Result<Grid<char>> {
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let grid = parse_input(input)?;
     let blocks = calculate_blocks(&grid);
-    let part_one = solve_part_one(&grid, &blocks)?.to_string();
-    let part_two = solve_part_two(&grid, &blocks)?.to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&grid, &blocks)?;
+    let part_two = solve_part_two(&grid, &blocks)?;
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

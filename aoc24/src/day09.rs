@@ -3,11 +3,9 @@ use utils::solution::Solution;
 
 use anyhow::Result;
 use anyhow::anyhow;
-use utils::solution::Solver;
+use utils::register_solver;
 
-inventory::submit! {
-    Solver::new(2024, 9, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Debug, Copy, Clone)]
 enum Partition {
@@ -154,10 +152,9 @@ fn parse_input(input: &str) -> Result<Disk> {
 
 fn solve_all(input: &str) -> Result<Solution> {
     let mut disk = parse_input(input)?;
-    let part_one = solve_part_one(&mut disk.clone())?.to_string();
-    let part_two = solve_part_two(&mut disk)?.to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&mut disk.clone())?;
+    let part_two = solve_part_two(&mut disk)?;
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

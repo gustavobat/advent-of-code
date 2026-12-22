@@ -1,12 +1,10 @@
 use anyhow::anyhow;
 use hashbrown::HashMap;
 use hashbrown::HashSet;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2024, 5, solve_all)
-}
+register_solver!(solve_all);
 
 type OrderingRules = HashMap<usize, HashSet<usize>>;
 
@@ -101,10 +99,9 @@ fn parse_input(input: &str) -> anyhow::Result<(OrderingRules, Vec<Vec<usize>>)> 
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let (ordering, mut updates) = parse_input(input)?;
-    let part_one = solve_part_one(&ordering, &updates).to_string();
-    let part_two = solve_part_two(&ordering, &mut updates).to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&ordering, &updates);
+    let part_two = solve_part_two(&ordering, &mut updates);
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

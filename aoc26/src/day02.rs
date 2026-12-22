@@ -1,19 +1,17 @@
 use anyhow::anyhow;
 use itertools::Itertools;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 2, solve_all)
-}
+register_solver!(solve_all);
 
 const COLOR_ORDER: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let colors = parse_input(input)?;
-    let part_one = solve_part_one(&colors).to_string();
-    let part_two = solve_part_two(&colors).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&colors);
+    let part_two = solve_part_two(&colors);
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn color_index(color: char) -> Option<usize> {

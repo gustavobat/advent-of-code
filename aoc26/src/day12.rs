@@ -8,12 +8,10 @@ use std::hash::Hash;
 use utils::grid::Direction;
 use utils::grid::Grid;
 use utils::grid::GridVector;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 12, solve_all)
-}
+register_solver!(solve_all);
 
 const ENTRY_ROOM: char = 'T';
 const EXPANSIONS: usize = 8;
@@ -141,9 +139,9 @@ struct Room {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let rooms = parse_input(input)?;
-    let part_one = solve_part_one(&rooms).to_string();
-    let part_two = solve_part_two(&rooms).to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&rooms);
+    let part_two = solve_part_two(&rooms);
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(rooms: &HashMap<char, Room>) -> usize {

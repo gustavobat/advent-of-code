@@ -2,12 +2,10 @@ use anyhow::anyhow;
 use itertools::Itertools;
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2025, 8, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Debug, Clone, Copy)]
 struct Point3D {
@@ -183,10 +181,9 @@ fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let points = parse_input(input)?;
     let mut pairs = build_connection_order(&points);
 
-    let part_one = solve_part_one(&points, &mut pairs, 1000)?.to_string();
-    let part_two = solve_part_two(&points, pairs)?.to_string();
-
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&points, &mut pairs, 1000)?;
+    let part_two = solve_part_two(&points, pairs)?;
+    Ok(Solution::new(part_one, part_two))
 }
 
 #[cfg(test)]

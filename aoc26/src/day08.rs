@@ -1,10 +1,8 @@
 use anyhow::Context;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 8, solve_all)
-}
+register_solver!(solve_all);
 
 const START_OFFSET: usize = 100_000_000_000_000;
 
@@ -18,7 +16,7 @@ fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let parameters = parse_input(input)?;
     let part_one = solve_part_one(&parameters);
     let part_two = solve_part_two(&parameters);
-    Ok(Solution { part_one, part_two })
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(parameters: &Parameters) -> String {

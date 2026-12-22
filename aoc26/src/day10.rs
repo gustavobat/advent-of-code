@@ -8,12 +8,10 @@ use std::collections::BinaryHeap;
 use std::collections::VecDeque;
 use utils::grid::Direction;
 use utils::grid::Grid;
+use utils::register_solver;
 use utils::solution::Solution;
-use utils::solution::Solver;
 
-inventory::submit! {
-    Solver::new(2026, 10, solve_all)
-}
+register_solver!(solve_all);
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 enum Tile {
@@ -67,9 +65,9 @@ impl Robots {
 
 fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let regions = parse_input(input)?;
-    let part_one = solve_part_one(&regions)?.to_string();
-    let part_two = solve_part_two(&regions)?.to_string();
-    Ok(Solution { part_one, part_two })
+    let part_one = solve_part_one(&regions)?;
+    let part_two = solve_part_two(&regions)?;
+    Ok(Solution::new(part_one, part_two))
 }
 
 fn solve_part_one(regions: &[Grid<Tile>]) -> anyhow::Result<usize> {
