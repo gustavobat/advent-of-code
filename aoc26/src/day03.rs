@@ -94,13 +94,15 @@ mod tests {
     fn part_one() {
         let input = load_test_input!();
         let grid = parse_input(&input).unwrap();
-        assert_eq!(solve_part_one(&grid), 1);
+        let solution = solve_part_one(&grid);
+        assert_eq!(solution, 1);
     }
 
     #[test]
     fn part_two() {
         let input = load_test_input!();
         let grid = parse_input(&input).unwrap();
-        assert_eq!(solve_part_two(&grid), 5);
+        let solution = solve_part_two(&grid);
+        assert_eq!(solution, 5);
     }
 }

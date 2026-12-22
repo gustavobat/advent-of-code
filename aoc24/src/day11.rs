@@ -78,7 +78,7 @@ mod tests {
     use utils::load_test_input;
 
     #[test]
-    fn both_parts() {
+    fn part_one() {
         let input = load_test_input!();
         let mut stones = parse_input(&input).unwrap();
         let solution = blink_n(&mut stones, 25);

@@ -242,15 +242,15 @@ mod tests {
     fn part_one() {
         let input = load_test_input!();
         let (mut grid, directions) = parse_input(&input).unwrap();
-        let part_one = solve_part_one(&mut grid, &directions).unwrap();
-        assert_eq!(part_one, 10092);
+        let solution = solve_part_one(&mut grid, &directions).unwrap();
+        assert_eq!(solution, 10092);
     }
 
     #[test]
     fn part_two() {
         let input = load_test_input!();
         let (grid, directions) = parse_input(&input).unwrap();
-        let part_two = solve_part_two(&grid, &directions).unwrap();
-        assert_eq!(part_two, 9021);
+        let solution = solve_part_two(&grid, &directions).unwrap();
+        assert_eq!(solution, 9021);
     }
 }

@@ -212,15 +212,15 @@ fn parse_line(line: &str) -> anyhow::Result<(&str, Instruction<'_>)> {
 
 #[cfg(test)]
 mod tests {
-    use super::locate;
     use super::parse_input;
+    use super::solve_part_one;
     use utils::load_test_input;
 
     #[test]
-    fn both_parts() {
+    fn part_one() {
         let input = load_test_input!();
         let instructions = parse_input(&input).unwrap();
-        let solution = locate(&instructions, "SHOVEL").unwrap();
+        let solution = solve_part_one(&instructions).unwrap();
         assert_eq!(solution, (10185, 13797));
     }
 }

@@ -124,16 +124,3 @@ fn solve_all(input: &str) -> anyhow::Result<Solution> {
     let (shapes, regions) = parse_input(input)?;
     Ok(Solution::part_one_only(solve_part_one(&shapes, &regions)))
 }
-
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn part_one() {
-        // The solution is only viable for the actual input.
-    }
-
-    #[test]
-    fn part_two() {
-        // The solution is only viable for the actual input.
-    }
-}
